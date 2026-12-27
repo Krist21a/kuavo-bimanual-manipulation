@@ -1,0 +1,274 @@
+Scene1 A+C speed work — 2026-10-25
+
+Goal: same-workstation four-parcel formal execution wall time <900 s in every
+acceptance run, preserving the existing visual checks. No official success claim
+while task_success=null. Stop when the current session quota has <=10% remaining;
+stop experiment, retain evidence, restore original controller.
+
+Base: ac-v1-20261025 / 0b92d80. Isolated branch speed/under-15m.
+Original repo /home/krist/scene1-ac-v1 and production policy remain unchanged.
+Baseline archive: seeds0/2/4/5 mean wall2070.609 s, sim608.437 s, 12667.75 steps.
+Existing 10Hz wall pacing alone implies approximately1266.8 s with that step count.
+
+Evidence root: /media/krist/KINGSTON/scene1-speed-20261025
+Experiment raw data remains under the existing external evidence root with new
+speed-* labels. Local diagnostics symlinks reference those authoritative files.
+
+Runs:
+- speed-baseline-s0-1025: packaging preflight failed (calibrate_servo.py omitted);
+  no simulation launched. Failure retained; packager fixed.
+- speed-baseline-s0-r2-1025: 529 original tests passed; A+C hash verified;
+  independent official reset; four parcels completed,12663 steps. Full-cycle formal
+  wall2030.285 s (33m50.3s); all analysis/audit/archive/restore stages passed.
+  Sensor simulation602.264 s; sampled RTF0.296842; formal PD clipping0/90454.
+  Image detection550.759 s; RGB-D443.006 s; servo517.793 s; env236.803 s;
+  phase/head129.757 s; diagnostics52.686 s; checkpoints39.973 s; ACT3.568 s.
+  Changes limited to added full-cycle timing. Note initial timer fields named
+  sim_start_s/sim_end_s are rospy.get_time and represent ROS/wall time in this
+  environment; use original chain analysis for physical simulation duration.
+
+- speed-threads-p1-s0-1025: two new gain-test fixtures lacked initial command;
+  preflight failed before simulation. Fixed fixtures; no policy algorithm change.
+- speed-threads-p1-s0-r2-1025: all540 tests passed (529 original +11 new),
+  thread-only one-parcel completed: 3189 steps,459.674 s. All stages passed.
+
+Prepared, NOT dynamically validated:
+- Optional one-thread OpenCV/Torch/BLAS compute profile.
+- Exact-key bounded FK cache (returns independent arrays).
+- Analytic geometric Jacobian with synthetic central-difference tests.
+- Native ordered union-find kernel; same pairs/root algorithm as Python.
+- Stage-selective 1.5x servo gain for non-contact transport phases; original
+  command-step/velocity/arrival/geometry bounds. Loaded receiving-hand hold unchanged.
+- Separate profile files retain the original defaults without speed overrides.
+
+Next: inspect thread-only one-parcel timing and tracking;
+validate compute-only and then motion changes in independent one-parcel resets;
+expand successful candidates to four parcels and multi-seed frozen acceptance.
+All changes require dynamic validation before any claim of <900s success.
+
+Workstation storage: moved ~/.ccache to external disk with byte verification and
+left a symlink at the original path. Archived obsolete container pip temp build
+/tmp/pip-install-1wlzicaj with per-file verification; this lower-layer cleanup did
+not reclaim host disk. No historical task evidence removed.
+
+Rebuild optional native kernel: python3 tools/build_components.py
+Run isolated candidate: python3 tools/speed_trial.py UNIQUE-LABEL --seed 0 --parcels 1
+  --speed-profile configs/speed_threads.yaml
+Driver snapshots candidate files and manifests; it restores baseline controller
+in finally. Do not run multiple simulation trials concurrently.
+Quota: diagnostics/path-tracking-continuation-20261023/usage_guard.py reads only
+this thread's token_count rate_limits entries; 90% used triggers stop.
+
+2026-10-25 further compute trials:
+- speed-compute-p2-s0-1025: 542 tests; 6344 steps; formal836.272 s for two
+  parcels, compared to baseline first two1003.567 s. All visual checks passed;
+  target clips0; formal PD39364 samples with0 clipping. Analysis/audit/archive0.
+- Optional compact detector ROI computes exact same contour color supports.
+- New fused RGB/cloud kernels and SDK arm limit cache: 8 focused tests passed.
+  Cache checks ROS epoch/URDF updates each call, requires exact physical limits.
+  Native cloud preserves point selection/order and exact fixture hull decisions.
+- speed-sdk-p1-s0-1025: 550 tests passed; one parcel3184 steps,352.543 s.
+  All pipeline stages0; formal PD0 clips/16606 samples; target clips0.
+  Initialization had one raw PD cap sample (.502447 Nm), total clips0.
+  Performance baseline preserved, no motion gains changed in this trial.
+- speed_motion15 profile updated with these compute options; motion not yet tested.
+
+- speed-motion15-p1-s0-1025: first 1.5x motion-gain validation in progress.
+
+- speed-motion15-p1-s0-1025: one parcel2735 steps,304.292 s; all stages0.
+  Formal PD0 clips/14337 samples; target clips0. 449 fewer steps than compute-only.
+- speed-motion20-p1-s0-1025: same stages at2x gain; independent trial running.
+- Prepared return_home optional gain with unchanged step/arrival requirements;
+  5 speed-profile unit tests passed, including actual-feedback completion.
+- speed_motion30 prepared, NOT dynamically tested:3x existing non-contact
+  stages and2x initial empty-hand clearance/backout and final empty-hand return.
+
+- speed-motion20-p1-s0-1025:2552 steps,285.250 s; all stages0, formal PD0 clips.
+- speed-motion30-p1-s0-1025: completed in approximately282 s; all stages0.
+  Faster carry increased subsequent release preparation145->253 steps, negating
+  much of the speedup. Mixed stage gains required rather than uniform escalation.
+- Native organized projection preserves roof support counts/decisions on all
+  recorded approach fixtures and14 mm translated scenes;2 focused tests passed.
+  Offline median roof_edges49.455->33.337 ms on a real frame.
+- speed-balanced-p1-s0-1025 running:3x useful movements, carry2x,cycle lift1.5x,
+  left approach2x, descent and left insertion1.5x, native roof projection.
+- Prepared noncontact20 Hz cadence (not dynamically validated). All contact,
+  ACT and evidence stages retain10 Hz; measured-motion threshold scales with
+  elapsed time and arrival requires original0.2s/0.4s dwell spans.5 tests passed.
+
+Latest confirmed timings:
+speed-motion30-p1-s0-1025: 2487 steps, 281.904 s
+speed-balanced-p1-s0-1025: 2287 steps, 256.801 s
+Balanced trial: all stages0; formal PD0 clips/12097 samples; target clips0.
+Cadence20 single-parcel trial running;559 tests passed.
+Prepared parallel_rgbd for same-cycle overlapping read/detection, no frame reuse;
+2 concurrency/error tests passed; NOT dynamically validated yet.
+
+- speed-cadence20-p1-s0-1025:2312 steps,241.902 s; all stages0.
+- speed-parallel-p4-s0-1025: FAILED first parcel at verify_bin timeout;
+  2420 command steps (2421 timing rows including final failed iteration),226.550 s.
+  Parcel observed in bin but outside assigned slot0 region: observed lateral
+  median -0.0497 m vs planned -0.105 m; slot0 retained only14 points, cluster9.
+  No checks relaxed. All evidence archived; controller restored. Formal PD0 clips.
+- speed-loaded15-p4-s0-1025 running full four parcels: loaded transport,
+  left clearance and bin transport1.5x at10 Hz; empty movement keeps20 Hz;
+  parallel RGB-D retained. Isolates sensitivity to rapid loaded motion.
+- Old successful container source copies pruned only after both external and
+  container manifest SHA checks; originals/evidence retained externally.
+  Per-trial *-policy-prune.json records removed bytes and restoration source.
+
+- speed-loaded15-p4-s0-1025: FOUR PARCELS complete,9697 steps,986.522 s.
+  All pipeline stages0; target clips0; formal PD0 clips/46404 samples.
+  This is16m26.5s, still86.5s above900. First two244.917s and489.574s cumulative.
+- Fused roof masks:14 native projection/edge regression tests pass; identical
+  real support counts/decisions. Same offline benchmark: original34.693ms,
+  projection-only25.501ms, fused4.220ms. No sampling/threshold change.
+- speed-roof20-p4-s0-1025 running: fused roof masks and loaded2x at10Hz.
+  574 tests passed. First parcel completed232.388s; second in progress.
+- Prepared speed_adaptive: auxiliary held/settled point projection (13 tests),
+  lift15Hz, empty receiver approach20Hz only farther than80mm;10Hz restored
+  before wrist confirmation40mm region.7 cadence tests pass. Not dynamically tested.
+
+- speed-roof20-p4-s0-1025: four parcels9135 steps,918.415 s; all stages0.
+  Acceptance failed ONLY the two <900s timing checks.
+- speed-adaptive-p4-s0-1025: FIRST UNDER900 four-parcel run:9235 steps,895.173 s.
+  588 tests passed; all stages0; target clips0; formal PD0 clips/42110 samples.
+  Completed cycle times232.545,449.993,672.859,895.173 s. Official task_success=null.
+  Only4.8s headroom: freeze this snapshot for multi-seed validation before claiming success.
+- Frozen matrix speed-adaptive-reg-1025 running seeds2,1,3,4,5 in order,
+  then speed-adaptive-holdout-1025 seeds6,7,8,9 ONLY if regressions all pass.
+  Source snapshot speed-adaptive-p4-s0-1025; tools/speed_trial.py --frozen-from
+  verifies every source SHA and copies the exact manifest. Tests reused unchanged.
+  tools/speed_matrix.py stops on first failed run or quota cutoff; all trial wrappers restore.
+- Conditional launcher session69757 performs matrix/holdout/acceptance sequence;
+  inspect matrix status before starting any manual trial.
+- speed_adaptive25 prepared fallback only (loaded2.5x at10Hz; profiling disabled),
+  NOT dynamically tested. Do not use unless frozen validation needs more speed.
+
+Seed 2 regression speed-adaptive-reg-1025-s2 failed at second release, step 3171. Preflight rejected measured pose; offline original URDF FK shows initial signed finger gaps -2.551mm and +19.776mm against unchanged 3mm inflated parcel. Last opening hold position error20.460mm/angular4.162deg. No retreat sent, guard retained, baseline restored. Testing gripper opening step0.04 (was0.08), unchanged40step open budget, to reduce unloading transient; adaptive25 moves loaded stages2.5x at10Hz, no profiling. Holdouts6-9 remainunused.
+
+- speed-softopen25-p4-s2-1025: full4 seed2 succeeds9244steps906.881541s, completion230.879/446.245/683.461/906.882.588tests, allpipeline stages0. Originalsecondrelease failure did not recur. Still6.9s above target.
+- Prepared optional native SAT (same axes/inflation, 1e-12 boundary and degenerate-axis fallback to original NumPy).21 specializedtests passed inclhistoricalblockedpose andoriginal projection/sweep regressions. Single blockedfingercheck62.95us->31.13us offline; not whole-task speedclaim. Native C source8473e1e26e3d163c43c64645a790f2ebd9c3e679d78a86ab7bf29a48ff76bf1d; binary4992358400231258fe6c04aed93b1c16a919bd1e40e197fcd4c0ca84888a074b.
+- Prepared optional local SDK sensorcallback numeric deepcopy acceleration. Preservescallback bytecode, privatecopybinding; tuplesofbuiltin numeric primitives retained exactly asdeepcopy; lists independentlycopied; nested/nonprimitive/memo usesoriginaldeepcopy. Originalglobalcopy andinstalledSDKfiles untouched.5tests passed; runtimeinit must precedesubscription.
+- speed-clearance-p4-s2-1025 started for combinedpurecompute additions, same softopen25motion. Holdouts6-9 unused.
+
+- speed-clearance-p4-s2-1025 completed4 parcels9055steps868.768285s (14m28.8s), cumulative223.338/435.440/646.261/868.768;614tests passed. Postprocessing pending. Compared to softopen25 seed2,38.113s faster. Added float32/other-dtype fallback for generic SAT callers; runtimeFK/envelopesfloat64 unaffected. Nextfreeze includes615tests andvalidatesseed0 then2/1/3/4/5 beforeholdouts.
+
+- speed-clearance-p4-s2-1025 all acceptancechecks passed, allpipeline stages0; fourvisualbins, zero target/PD clipping.
+- Candidate19fc09c frozen as speed-final-p4-s0-1025 (615tests expected), configs/speed_clearance.yaml, startedseed0. Automaticlauncher waitsfor done+strictacceptance, thenexternal sourcecopy verification/prune andmatrixspeed-final-validation-1025 seeds2,1,3,4,5,6,7,8,9 inthatorder. Anyfailurestopsbatch;holdouts onlyafterallregressionseeds. Source/matrixenforce90%usedquota.
+- Pruner nowallowsarchived/restored failedtrials (allsourcehashesverified; generatedevidence untouched), andmatrixprunes eachpassed containercopyafterarchival. Freed~114MB fromsoftopen25,clearance,failedadaptive2,failedparallel. Rootfree4.09GB before newfreeze; originalarchivesintact.
+
+- speed-final-p4-s0-1025:615tests, full4/9144steps882.641423s(14m42.6s).Allpipeline+strictacceptancechecks passed. Sourcepolicy verified/prunedexternally.
+- Firstmatrixspeed-final-validation-1025 seed2 stoppedBEFOREsimstartup: rootdiskreserve3.977GB<4GB. No policyexecution/holdoutuse. Archive+restore0, frozenpolicyunchanged. Reclaimingsession-ownedROSlogs viaexacthashverifiedexternal tararchives; noexistinghistoricalevidence discarded. Offlinekernelcheck297files30.2MB alsoverified/archived toexternal kernel-check-backup-1025, localtemp removed.
+
+ROSlog archivals: ALGO17files102,753,785bytes; SIM272files50,483,340bytes. Hashchecked tar+manifeststoredinexternal evidence root, onlysessionowned originalsremoved. Rootfree4,130,570,240before retry. Matrixspeed-final-validation-r2-1025 runningseeds2,1,3,4,5,6,7,8,9 from exactspeed-final-p4-s0-1025 snapshot.615tests validatedthere;matrixskipstestswithsame-manifestverification.
+
+Frozenmatrix r2 seed2 completed4 parcels9136steps890.057391s(14m50.1s), cumulatives222.761/437.709/659.326/890.057;postprocessingpending. Source0 samefreeze882.641423s. Seed1/3/4/5 regression and6-9holdouts stillpending.
+
+- Matrixr2 seed2 strictacceptancepassed890.057391s;prunedverifiedcontainer source. Seed1 thenfailedbeforestartup onrootdiskreserve3.985GB (no policyexecution); archive+restore0.
+- ArchivedALL remainingROSlog regularfiles fromidlecontainers withtar.gz+perfileSHA256verificationbeforeunlink: ALGO567files1,019,075,163bytes;SIM5879files1,421,642,347bytes. Externalarchivesretainhistorical logs, canrestorewithtar. Rootfree6,441,992,192bytesafter.
+- Matrixspeed-final-validation-r3-1025 nowrunsremainingseeds1,3,4,5,6,7,8,9 fromsame source speed-final-p4-s0-1025. Finalacceptancewillcombinesource0 +r2seed2 +r3holdouts6-9; regression1/3/4/5mustalsopass. No algorithmchanges.
+
+- Frozenr3 seed1 completed4/9292steps908.123151s (15m8.1s), cum221.197/445.753/682.549/908.123.Allpipeline stages0;batchstatusacceptance_failed ontime. Seeds3/4/5/6-9 NEVERstarted. Candidatecannotmeetmulti-seedgoal.
+- New speed_margin profile: exactclearance candidate + optionalpickup_lift15Hz (pickupstages clear/first_clear/first_back/hoverretain20Hz), left_insertgain2.0 from1.5@10Hz. Originalstep/velocity/geometryandrealelapseddwellchecks preserved; existingdefaultsunchanged. Two cadence testsadded forpickupstageallowlist, ratebounds,10Hzcontact/rest.
+- speed-margin-p4-s1-1025 startedfull4test seed1,617tests expected. Priorfrozen0/2passesnotfinalacceptancefornewprofile. Allholdouts6-9 remainunused.
+
+- speed-margin-p4-s1-1025:617tests, fourparcels9084steps888.721987s(14m48.7s), cumulative220.183/434.995/662.797/888.722.19.401s fasterthanprevious seed1;postprocessingpending. Auto-launcher waitingfordone+strictacceptance, thenmatrixspeed-margin-validation-1025 seeds0,2,3,4,5,6,7,8,9 fromthisexactsource.
+- AcceptanceCLI gains optional --tested-source: mustitselfpassfullacceptance+tests andmatchall6runs manifest/profile. Thisallowsfullytestedsource seed1 (regression) plus sixacceptanceseeds0/2/6-9 withoutredundanttestexecution; sourceevidenceincludedinreport.
+
+- speed-margin-validation-1025 seed0 full4/9101steps902.341879s (15m2.3s), allpipeline0;matrixacceptance_failed. Seeds2/3/4/5/6-9 notstartedwiththisprofile. Source1passed888.721987s insufficientforgoal.
+- Per-phasecomparisonseed0vsolderclearance: left_insert81.27->67.02s (790->648steps), butshort_retreat45.05->59.80s,servo15.16->29.38s;manyliveprojectioncycles>0.5s. No needrelaxguards: optimizeconstraints.
+- New optional native_retreat_constraints: C FKplusnormalizedsignedSATgaps ONLYinsideSLSQPconstraints. ActualFK, originalproposed/filtered/previoussweeps,3mmmargin,1umsolverbuffer,step/physicalboundsunchanged. Finalcheckerrejectsintentionallyfalse-clearoptimizeroutputs inregressiontest.
+- NativeFK matchesbotharms+customtooloffsets acrosslimits/randomposes atol3e-15; fusedgaps match500random+blockedposes atol2e-12.17specializedtests passedinclhistoricalretreatprojection/certificatefixtures. Representativecold-cacheprojection99.25ms->32.82ms, bothclearandmaxstep.006. InitialFK-onlyprototype99.13->91.21ms rejectedasinsufficient, fusedgeometryadded.
+- C source99f265bea0d58867b8687aeb4440a40550a22f58e6a94129a6be848ed0c6df84;binary16ffe10e893763bb40652d62133c29c385b49159f7ed818b04d9b06040461f33. Offlinevalidationdir/root/scene1_speed/fk-check-1026.
+- speed-retreat-p4-s0-1026 startedwithconfigs/speed_retreat.yaml (marginmotionunchanged+nativeconstraints),634tests expected. Holds6-9stillunused.
+
+- speed-retreat-p4-s0-1026:634tests passed;fourparcels9222steps886.753572s(14m46.8s), cumulative219.218/432.389/648.920/886.754,15.588s fasterthanmarginseed0. Postprocessingpending. Source0still13.25smargin, notfinalgoal.
+- Auto-launchersession25148 waitsfordone+strictacceptance thenrunsmatrixspeed-retreat-validation-1026 seeds2,1,3,4,5,6,7,8,9 fromexactsource speed-retreat-p4-s0-1026; anyfailure/time>=900stops. Currenttrialsession36370. Allholdouts6-9unusedtodate.
+
+- speed-retreat-validation-1026-s2 completed4/9173steps888.136710s(14m48.1s), cumulative222.768/432.633/661.819/888.137;postprocessingpending. Same634-testsource0=886.753572s. Matrixcontinues1/3/4/5thenholdouts6-9 onlyifstrictacceptancepasses.
+
+- speed-retreat-validation-1026-s2 strictacceptancepassed888.136710s. Samefrozenmatrixseed1 nowcomplete4/9006steps870.123957s(14m30.1s), cumulative219.341/436.787/654.844/870.124;postprocessingpending. Source0=886.753572s,617+17=634tests. Continue3/4/5thenheldouts6-9, allofwhichremainunusedwithspeedcandidates.
+
+- Frozen retreat matrix seed1 passed870.123957s. Seed3 failed atstep3238: Visual pickup timed out at observe_pad; completed1. Allanalysis/audit/archive/restore0, matrixstopped, seeds4/5/6-9notstarted.
+- Seed3 replay: correct completepad referenceobserved at2371/2377; aftersecondpickup rightarmoccludesmostpad. Lastpartialfootprint~.175x.070m failsoriginal40%area/twoedgecheck. Headstableandheldposeconfirmed, no contactloss. Keptvalidationthresholds.
+- Added opt-in pickup_pad_clear_recovery: after20freshstableheadunconfirmedpadframes, ifpriorcompleteboundary+heldbottom>=plane+.06 anddistance>=.12, one8cmXYwaypoint awayfromsupport. Sameheight,uprightheldpose,10Hz boundedservo, originalcontact/pose/deadlinechecks. Reobservespadwithoriginalcriteria beforecarry; no repeatedrecovery. Defaultoff, enabledinspeed_retreat. Seed3fixture+integrationtestverifyocclusion,unchangedreference,8cmfixedheight,closedgrip,noautomaticcarryorretry,threevalidframesrequired.42pickuptests passed.
+- New frozen speed-padclear-p4-s3-1026 startedfull4seed3 withfulltestgate(635expected). Noheldoutshavebeenused.
+
+- speed-padclear-p4-s3-1026:635tests passed;fourparcels9201steps882.335476s(14m42.3s), cumulative219.174/453.595/665.618/882.335. Recoverytriggeredsecondparcel:102pad_clearsteps,36totalobserve_padsteps; formerlyfailingstagepassedoriginalboundarycriteria. Postprocessingpending. Auto-launcher89007 waitsstrictacceptancethenmatrix speed-padclear-validation-1026 seeds0,2,1,4,5,6,7,8,9 usingexactsource. Holdouts6-9stillunused.
+
+- speed-padclear-p4-s3-1026 strictacceptancepassed882.335476s; allstages0. Frozenmatrixseed0 fourparcels9387steps904.045656s(15m4.0s), cumulative225.821/441.923/675.994/904.046. Timingfail;postprocessingpending. Noothermatrixseedsstarted, holdouts6-9stillunused.
+- Preparing speed_transport30: samepadclear/nativecandidate, loadedtransport/left_clear/bin_transportgain2.5->3.0 at10Hz, pickup_carry2.0->2.5 at10Hz. Contactstages, speed/step/arrival/geometryboundsunchanged. Needdynamicvalidation.
+- tools/archive_idle_ros_logs.py automaticallyarchives ROSlogsbeforetrial ifrootfree<5GB, afterbothcontainersidle andquotacheck. Externaluncompressedtar+perfileSHA256,verifyarchiveandoriginalbeforeunlink;changedfilesretained. Calledonlybetweenexperiments;notpartoffrozenpolicy/formaltimer. Keeps4GBstartupreserveviaverifiedarchival.
+
+- speed-transport30-p4-s0-1026:635tests;full4/8898steps852.994971s(14m13.0s), cumulative218.145/433.306/646.631/852.995.51.051s fasterthanpreviouspadclearseed0,47.005s margin. Postprocessingpending. Launcher3585 waitsstrictacceptanceandthenmatrixspeed-transport30-validation-1026 seeds2,1,3,4,5,6,7,8,9 fromexactsource. Trialsession8814. Holdouts6-9stillunused.
+
+- speed-transport30-p4-s0-1026 allstrictchecks/pipelinestagespassed852.994971s. Frozenmatrix speed-transport30-validation-1026-s2 full4/8877steps848.800238s(14m8.8s), cumulative219.857/428.042/633.840/848.800;postprocessingpending. Source0+seed2samepolicy,635tests. Continue1/3/4/5beforeholdouts6-9.
+
+- Frozen transport30 seed2 strictacceptancepassed848.800238s. Seed1 full4/8879steps850.047109s(14m10.0s), cumulative216.624/426.584/641.673/850.047;postprocessingpending. Samefreeze source0=852.994971s. Continue3/4/5thenheldouts6-9;goalnotyetcomplete.
+
+- Frozen transport30 seed1 strictacceptancepassed850.047109s. Seed3 full4/9115steps877.037166s(14m37.0s), cumulative222.337/456.659/665.654/877.037;postprocessingpending. Secondparcelpadclearrecovery101steps,originalpadreconfirmationpassed. Source0=852.994971,seed2=848.800238. Continue4/5thenholdouts6-9stillunused.
+
+- Frozen transport30 seed3 strictacceptancepassed877.037166s. Seed4 failedfourthverify_bin atstep8759 (~840.979s), completed3;allanalysis/audit/archive/restore0. Batchstopped;seed5/holdouts6-9notstarted.
+- Seed4 fourthrelease at8585 accepted22.550mmpositionerror (<original25mm);estimatedparcelcenterx.68447vsplanned.70543, ~21mmnearerbinwall. Atverify8679 newpoints159then31at8680and0by8690; RGBblueparcelvisiblebrieflythenoccludedbynearwall aftersettling. Keptslot/subtraction/80point/stability/timeoutchecks. Goal:reduceactualdropoffsetbeforeopening.
+- Optional bin_arrival_position_m onlytightensoriginal25mmgate;newprofile speed_bin10 sets10mm, alltransport30settingsunchanged. Regressionfixturefromactual8585;testkeepsgripclosedatrecordederrorandpermitsreleaseat8mm, invalid/relaxedtolerancesrejected.25visualcycletests passed;637fulltests expected. BoundedURDFofflinefitfound~0.106mmtranslation/0.000351radresidualwithinlimits(maxnfevreached), supportsreachabilitybutdynamicvalidationrequired.
+- speed-bin10-p4-s4-1026 full4seed4started,session46335. IdleROSlogarchivalverified/reclaimedALGO1file9,041,999B+SIM22files3,464,631B;archivesinexternalSTORE. Originalswerecheckedagainbeforeunlink. Holdouts6-9remainunused.
+
+- Uniform10mm seed4 ongoing: first227.515s,secondcumulative442.036s vsprior214.891/420.341 (~21.7sextra). Toavoidunneededcostatthreealreadyvalidatedslots, addedoptionalper-slotarrival array withstrictlength/finite/(0,.025]validation. speed_bin_last10=[.025,.025,.025,.010], sameoriginalwaypoints/layout;onlynearerfourthslotgets10mm. Unitcoveragechecks20mmallowedfirst3andheldfourth plusinvalidarrays.
+- CancelledONLYidleautolauncher65595 (PID1859753, sourcebin10trialunaffected). No speed-bin10-validation matrixstarted. Uniform10mm source4continuesasdiagnosticforfourthvisibility. Ifsuccessful, nextfullytestedfreeze willvalidateper-slotversionseed3(time/recovery),then4(fourthvisibility),0,2,1,5andholdouts6-9.
+
+- Uniform10mm speed-bin10-p4-s4-1026 failedreturn_home afterthirdvisualbin,step7434, formal~687.991s; full637testsgatepassed, driver1/restall0. Thirdbin_transport237stepsreleaseerror9.80mm, left_retreat179stepsendednearjointlimits(angle.763rad);returnhome500stepsleftwristfailedoriginal.06radgate. Lastmeasuredleftj6-.1278 vscommand+.1523, persistenttrackingoscillation;noholdoutused. Uniform10mm notaccepted.
+- Per-slotcandidate nowalso optionalreturn_home_settle: latchwhenmaxarmerror<=.2rad;10Hz(original)andgain1(original)nearhome,fast20Hzgain2far; same.012stepcap,.06gate,5stableframes. Latchpreventscadenceflappingandresetseachstage. Addedcadence/gain-gatetests;27visualcycle+10cadencetestspassed,640fulltests expected.
+- New speed-binlast-home-p4-s4-1026 startedfull4seed4,configs/speed_bin_last10.yaml (first3original25mm,fourth10mm+nearhomesettling). Previousqueuedmatrixcancelledandalloldprocessesfinished. Holdouts6-9remainunused.
+
+- speed-binlast-home-p4-s4-1026:640testspassed,first2completed219.618/422.599s;failedthirdapproachstep4612 (~436.079s):Selected parcel moved during visual open-hand approach. Allanalysis/audit/archive/restore0. Returnhomespassed;fourthnotreached. Oldautolauncher45037willnotstartmatrixonfailure.
+- Replayfailedsensors:stride4candidate31ptscenter[.495747,-.314215],~13mmfromtable-movedtarget[.482662,-.314254]. Stride2=123ptscenter[.488990,-.315475];fullresolution494pts[.488866,-.315587], agree<.2mm,displacement~6.5mm. Roofonly2edges(nooverride). Actualtargetstillintact; sparsecentroidaliasunderocclusiontriggeredguard.
+- Addedopt-inperformance.dense_pickup_candidates:fixedstride2forselect/clear/hover/descend chosenbeforegeometry, restunchanged. Same10mmguard/extentchecks androofmotionchecks. Realrawfixturetestsvalidate2vs1agreement,sparsefalsepositive,andtranslatedcloudstilltrips10mmguard.2tests passed,642fulltests expected. Profile speed_bin_last10 nowincludesdenseapproach.
+- speed-densebin-p4-s4-1026 startedfull4seed4newfreeze. Needfourthvisibility+home+timevalidation;holdouts6-9stillunused.
+
+- speed-densebin-p4-s4-1026:642tests passed;full4/8841steps847.598359s(14m7.6s), cumulative216.831/423.139/632.317/847.598. Thirdapproachpassed,allhomespassed,fourth10mmrelease+originalbinconfirmationpassed. Postprocessingpending. Launcher10390 awaitsstrictacceptance,thenmatrixspeed-densebin-validation-1026 seeds3,0,2,1,5,6,7,8,9 exactfreeze. Trialsession7889. Holdouts6-9stillunused.
+
+- Densebin source4 strictacceptancepassed847.598359s. Frozenmatrixseed3 failedfourthverify_bin at9066(~883.859s),3completed,cumulative221.713/452.782/667.812. Releaseposition9.43mm at8885,estimatedboxx.70434;lastnewpoints85beforeclustering71largest<80. Allanalysis/audit/archive/restore0, batchstopped. Fourthnear-wallocclusionremains;holdouts6-9neverstarted.
+- OfflineURDFgeometry:simplymovingfourthgoal15mmdeepergives17.15mmminimumfiterror>10mmgate. Smallshift8mmdeeper/8mminward~9.07mmfittoo marginal;orientation/heightvariationsnotadequate. Keeporiginalgates,redesignaccessiblefour-slotlayout.
+- New speed_accessible profile lateral[-.115,-.053,.009,.071] (62mmspacing,>=original60),depth[0,0,0,-.010]. Fourth15mmdeeperand34mmtowardcenter;first3alsospacedtowardaccessiblearea. Same80/5/-90orientation,dropheight,25mmwallclearance,10mmfourtharrivaland80pointbinconfirmation. Priornearbylayout[-.120,-.058,.004,.066] offlinefourth4.83mmfit;selected5mmlateralshiftincreasesfirstslotwallmargin~5mm. Actualfixtureall4fit>=25mm anduniqueunchangedslotassociationtested;7layouttests passed,643fulltests expected.
+- speed-accessible-p4-s3-1026 startedfull4seed3(newfreeze), configs/speed_accessible.yaml. Ifpassregress4,0,2,1,5thenholdouts6-9. Noothermatrixactive.
+
+- speed-accessible-p4-s3-1026:643tests;full4/9114steps875.514157s(14m35.5s), cumulative222.550/449.465/659.040/875.514. Allfournewslotsvisuallyconfirmedincludingfourthformerlyoccluded;postprocessingpending. Launcher78182 awaitsstrictacceptancethenmatrixspeed-accessible-validation-1026 seeds4,0,2,1,5,6,7,8,9 exactfreeze. Source3;allholdouts6-9stillunused.
+
+- Accessible source3 strictacceptancepassed875.514157s. Frozenmatrixspeed-accessible-validation-1026-s4 full4/9135steps881.845185s(14m41.8s), cumulative226.197/435.713/651.635/881.845;postprocessingpending. Fourthnewslotconfirmed. Next0,2,1,5thenunusedholdouts6-9, same643-testsource.
+
+- Accessible seed4 strictacceptancepassed881.845185s. Frozenmatrixseed0 full4/8886steps853.772070s(14m13.8s), cumulative219.071/430.993/642.191/853.772;postprocessingpending. Same643-testsource3=875.514157s. Next2,1,5thenholdouts6-9;notfinalsix-runacceptanceyet.
+
+- STOP requested by quota condition: 2026-10-26 05:42 Asia/Shanghai, remaining10%, reached90%used. Accessible seed0 strictacceptancepassed853.772070s. Frozen source3=875.514157s and matrix4=881.845185s also strictpassed;643tests passed for exactsource.
+- Accessible matrix seed2 interruptedbyquota at6056steps592.763494s,completed2 (218.628/430.318). Pipelinequota_stop=true, driver1/restore0. Raw evidence retained externally; analysis/audit intentionallynotrunafterquota. Matrixstatus trial_failed reflectsquota interruption, not a completed performance failure.
+- Bothcontainers verifiedidle;baselinecontrollerSHA e46e9a800011f8c5bf43e269cb2ba0ab7d543c27e09ac10deaea6ae06e1179e4 andVR155191dc393e6c92552e57a2c4af6d52833283bc22660e7d8788ba65424ce293 restored. No furtherexperiments.
+- Finalmulti-seedgoal NOT complete: currentfrozen2/1/5/6/7/8/9 pending;holdouts6-9 neverused. SeeSPEED_RESULT.txt forresults/resumption.
+
+2026-10-29 resumed goal: current quota89%remaining;noholdoutsusedyet. Publishedcandidate remains241-file freeze118f5a5dbe8e894dd3db27817df9dbdf45cc0e8cb73382a558a6be592e3e8e13. Recordingtrialseed0on1026completed1087.323717s8908stepsvs853.772070s8886steps;vision+109.726s,servo+76.396s,RGBD+42.826s. Resourcecontentioninferrednotproved. Noadditionalvideo requested.
+- Added explicit CPU profile p2-algo-p4e8-sim:policy0-3(twoPcores),simulation/observers4-19;CPUgovernorsunchanged. Initial docker-update experiment speed-cpu-p4-s0-1029 passed643tests butfailedCUDApreflightbeforeanytask;DockerCPUupdateinvalidatedGPUaccess. Emptycpusetrestoreignoredbydaemon;restoredfullonline0-19explicitlythenrestartedidlecontainers,CUDA/NVMLworkingagain. Historicalerrorreceiptretained.
+- Replacedcontainerupdatewithtasksetprefixonexperimentchildprocesses,neverupdatescontainerdevices/cgroups. ParentSCENE1_CPU_LAYOUT restoredfinally;containerCPUsettingscheckedunchanged. Threeorchestrationtestspass. New fulltest+4parcelseed0 speed-affinity-p4-s0-1029 running. Freezeandphysics/safetyunchanged.
+- Finalacceptancenowrequiresregressionseeds1/3/4/5inadditionto0/2/6-9,andidenticalCPUlayoutacrossall10runs. MatrixinheritsCPUlayoutfromtestedsource. Newprofilemustvalidateallseeds;olderunrestrictedCPUresultsnotmixedascurrentfinalacceptance.
+
+- speed-affinity-p4-s0-1029 endedafter643tests,beforecontrollerswitch/formaltask;launcherhandlelostduringcontinuation,restore0andCPUenvironmentrestored. No performanceconclusion. Detachedfile-backedlauncherusedforreplacement speed-affinity-r2-p4-s0-1029 (PID8881),conditionalmatrixlauncherPID16719.
+- speed-affinity-r2-p4-s0-1029:643tests passed;fourparcels9479steps846.704449s(14m6.7s), cumulative216.282/425.932/636.806/846.704. Postprocessingpending. Tasksetruntimeconfirmedpolicy64threads0-3,MPC14threads4-19,nodeletthreadswithin4-19. No governor or recordingchanges. Conditionalmatrix speed-affinity-validation-1029 seeds2/1/3/4/5/6/7/8/9 starts onlyafterfullstrictacceptance+restore.
+
+- speed-affinity-r2-p4-s0-1029 strictaccepted846.704449s;allstages0 andprocessCPUlayoutrestored,sourcecopyprunedafterexternalhashverification.
+- Frozenmatrixspeed-affinity-validation-1029-s2 full4/9800steps868.126908s(14m28.1s), cumulative231.478/429.359/647.664/868.127;postprocessingpending. Same643-testpolicyandtasksetlayout. Next1/3/4/5thenholdouts6-9 stillunused.
+
+- Affinityseed2 strictaccepted868.126908s,allstages0. Matrixseed1 failedPRE-FLIGHT only:rootreserve<4GB;noformalsteps,restore0. No secondseed1performanceattemptdiscarded. Archived5oldSIMcorefilesexternallySHAverifiedbeforeunlink,reclaimed945893376allocatedbytes;rootfree4.6GiB.
+- Resumedsamefrozenpolicy/layout via speed-affinity-validation-r2-1029 seeds1/3/4/5/6/7/8/9,detachedlauncherPID90188. Source0andpriorseed2retained;holdouts6-9stillunused.
+
+- speed-affinity-validation-r2-1029-s1 failedthirdverify_bin at7280steps(~648.522s),2completed233.042/437.925;allanalysis/audit/archive/restore0. Thirdrelease7091 accepted23.9459mmerror under25mm;estimatedcenterx.708976 versusplannedaround.732. Verifynewpoints0-2,80pointcriterionnotmet. Preservedoriginalslot/subtraction/stability/timeout. Holdouts6-9stillunused.
+- Newprofile speed_precise_last_two changesONLYarrivalarray[.025,.025,.010,.010],thirdnow10mm;fourthalready10mm. Existingnearhomesettle+denseapproachretained. Rawreleasefixture+integrationtestkeepthirdgripclosedat23.9mmthenallow8mm. OfflineboundedURDFfit6.00018mm/.003586rad at1500eval(maxevaluations,notconverged);dynamicvalidationrequired.
+
+- speed-lasttwo-p4-s1-1029 stoppedbytestgate(testArmdoesnotimplementanalyticJacobian);noformaltask,restore0. Correctednewtesttoapplyonlyper-slottoleranceundertest,28visualcycletests pass. Re-frozen speed-lasttwo-r2-p4-s1-1029 startsfull644-testgate+4parcelsseed1;newpolicyallfinalseedsmustbererunifsuccessful.
+
+- speed-lasttwo-r2-p4-s1-1029:644tests passed;fourparcels10291steps883.381722s(14m43.4s),cumulative242.856/448.674/672.870/883.382. Third10mmreleasepassedoriginalvisualverificationandhome;postprocessingpending. DetachedconditionalmatrixlauncherPID125183 waitsstrictacceptance/restorationthen speed-lasttwo-validation-1029 seeds3/4/0/2/5/6/7/8/9. Time margin16.6s;fullgoalunproven.
+
+- speed-lasttwo-r2-p4-s1-1029 strictaccepted883.381722s,allstages0. Thirdreleaseerror9.878mm(actualestimatedcenterx.72155 vsoldfailure.70898),originalbinconfirmationpassed.
+- Frozenmatrixspeed-lasttwo-validation-1029-s3 full4/9835steps877.449691s(14m37.4s),cumulative225.580/451.274/660.200/877.450;postprocessingpending. Same644-testsourceandtasksetlayout. Next4/0/2/5thenholdouts6-9stillunused.
+
+- Lasttwo seed3 strictaccepted877.449691s;seed4failedsecondverify_bin at4984steps(~438.900s),1completed237.434s;allpostprocessing/restore0. Secondrelease4749 positionerror24.1526mm,x.709959;verify2-4newpoints. Notonlyfourth/thirdneedsaccurateplacement;noholdoutsused.
+- New speed_precise_bin15 config:allfourarrival10mm;onlybin_transportcadence15Hz(previous10),samegain3,physicalstep/velocity/collision/arrival/visualguards. Allotherstagesunchanged. Secondreleasefixture+allslotgateintegrationtest;29visualtests passed,645fulltestsexpected. New speed-bin15-p4-s4-1029 fullseed4started,PID227923.
+
+- User requested analysis only and no next round. Goal paused. Latest bin15 seed4 failed first bin_transport, 0/4 parcels, 239.530415s, final position error16.5397mm above10mm. 645 tests passed; analysis/audit/archive/restore0. No next candidate implemented/launched. See ROUND_ANALYSIS_20261029.txt.
