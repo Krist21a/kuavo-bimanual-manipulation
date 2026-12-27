@@ -37,11 +37,11 @@ Core demonstration videos, evaluation reports, policies, evidence archives, and 
 | Release Tag | Contents |
 | :--- | :--- |
 | [`scene1-act-v63`](https://github.com/Krist21a/kuavo-bimanual-manipulation/releases/tag/scene1-act-v63) | `v63` four-parcel third-person demo video (`49.6 MB`) |
-| [`scene1-mpc-wbc-v1`](https://github.com/Krist21a/kuavo-bimanual-manipulation/releases/tag/scene1-mpc-wbc-v1) | Real-time four-parcel demo (`195.3 MB`), reports archive (`57.2 MB`), recording index CSV, native speed bundle & SHA-256 checksums |
-| [`scene1-dp3-v1`](https://github.com/Krist21a/kuavo-bimanual-manipulation/releases/tag/scene1-dp3-v1) | DP3 core code (`137.8 MB`), trained policies (`73 MB`), final report (`30.4 MB`), evidence (`26.3 MB`), RGB-D samples (`5.9 MB`) & SHA-256 checksums |
-| [`scene2-v48`](https://github.com/Krist21a/kuavo-bimanual-manipulation/releases/tag/scene2-v48) | Scene 2 `v48` evidence archive (`104.7 MB`), early development notes & SHA-256 checksums |
+| [`scene1-mpc-wbc-v1`](https://github.com/Krist21a/kuavo-bimanual-manipulation/releases/tag/scene1-mpc-wbc-v1) | Control runtime bundle (`110.9 MB`), native speed bundle (`8.8 KB`) & SHA-256 checksums |
+| [`scene1-dp3-v1`](https://github.com/Krist21a/kuavo-bimanual-manipulation/releases/tag/scene1-dp3-v1) | DP3 core code (`137.8 MB`), trained policies (`73.0 MB`), final report (`30.4 MB`), evidence (`26.3 MB`), RGB-D samples (`5.9 MB`) & SHA-256 checksums |
+| [`scene2-v48`](https://github.com/Krist21a/kuavo-bimanual-manipulation/releases/tag/scene2-v48) | Scene 2 `v48` evidence archive (`104.7 MB`) & SHA-256 checksums |
 
-*Oversized raw simulator Docker/tarball bundles (`848 MB`) and full raw training dumps (`384 MB`) remain safely preserved in private read-only archival backups.*
+*Oversized raw simulator Docker/tarball bundles (`848 MB`), full raw training dumps (`384 MB`), and unpublished draft releases remain safely preserved in private read-only archival backups.*
 
 ---
 
